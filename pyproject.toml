@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "datasherlock"
+version = "0.1.0"
+description = "Minimal data cleaning utilities"
+authors = [ { name = "DataSherlock" } ]
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["pandas", "scikit-learn", "fastapi", "uvicorn", "pytest"]
+
+[project.scripts]
+datasherlock = "backend.cli:main"

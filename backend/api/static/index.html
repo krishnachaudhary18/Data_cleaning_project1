@@ -1,0 +1,39 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>DataSherlock - UI</title>
+  <style>body{font-family:Arial,Helvetica,sans-serif;margin:20px} textarea{width:100%;height:120px}</style>
+</head>
+<body>
+  <h1>DataSherlock - Minimal UI</h1>
+  <p>Enter path to CSV (relative to project root):</p>
+  <input id="path" value="datasets/sample.csv" style="width:60%" />
+  <button id="profileBtn">Profile</button>
+  <button id="cleanBtn">Run Cleaner</button>
+  <h2>Output</h2>
+  <pre id="out">(no output yet)</pre>
+
+  <script>
+    const out = document.getElementById('out');
+    document.getElementById('profileBtn').onclick = async () => {
+      const p = document.getElementById('path').value;
+      out.textContent = 'Loading...';
+      try {
+        const r = await fetch('/profile?path='+encodeURIComponent(p));
+        const j = await r.json();
+        out.textContent = JSON.stringify(j, null, 2);
+      } catch (e) { out.textContent = 'Error: '+e }
+    }
+    document.getElementById('cleanBtn').onclick = async () => {
+      const p = document.getElementById('path').value;
+      out.textContent = 'Loading...';
+      try {
+        const r = await fetch('/clean?path='+encodeURIComponent(p)+'&impute=age&dups=true');
+        const j = await r.json();
+        out.textContent = JSON.stringify(j, null, 2);
+      } catch (e) { out.textContent = 'Error: '+e }
+    }
+  </script>
+</body>
+</html>
